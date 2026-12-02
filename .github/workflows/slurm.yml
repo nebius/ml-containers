@@ -5,7 +5,7 @@ on:
 
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       daytime: ${{ steps.set_daytime.outputs.daytime }}
     steps:
@@ -22,9 +22,9 @@ jobs:
       fail-fast: false
       matrix:
         ubuntu:
-          # Preserve existing noble tags; use a distinct suffix for new releases.
+          # Include the Ubuntu release in image and cache tags.
           - release: noble
-            tag_suffix: ""
+            tag_suffix: -ubuntu24.04
             runner_amd64: ubuntu-24.04
             runner_arm64: ubuntu-24.04-arm
             build_args: >-
@@ -39,6 +39,32 @@ jobs:
           - arch: amd64
             platform: linux/amd64
           - arch: arm64
+            platform: linux/arm64
+          - ubuntu:
+              release: resolute
+              tag_suffix: -ubuntu26.04
+              runner_amd64: ubuntu-26.04
+              runner_arm64: ubuntu-26.04-arm
+              build_args: >-
+                --build-arg UBUNTU_RELEASE=resolute
+                --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+            slurm:
+              image_version: "26.05.6-nebius-1"
+              apt_version: "26.05.6-nebius-1"
+            arch: amd64
+            platform: linux/amd64
+          - ubuntu:
+              release: resolute
+              tag_suffix: -ubuntu26.04
+              runner_amd64: ubuntu-26.04
+              runner_arm64: ubuntu-26.04-arm
+              build_args: >-
+                --build-arg UBUNTU_RELEASE=resolute
+                --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+            slurm:
+              image_version: "26.05.6-nebius-1"
+              apt_version: "26.05.6-nebius-1"
+            arch: arm64
             platform: linux/arm64
 
     env:
@@ -105,7 +131,12 @@ jobs:
         slurm_version: ["25.11.8", "26.05.6-nebius-1"]
         ubuntu:
           - release: noble
-            tag_suffix: ""
+            tag_suffix: -ubuntu24.04
+        include:
+          - slurm_version: "26.05.6-nebius-1"
+            ubuntu:
+              release: resolute
+              tag_suffix: -ubuntu26.04
 
     env:
       DAYTIME: ${{ needs.prepare.outputs.daytime }}
