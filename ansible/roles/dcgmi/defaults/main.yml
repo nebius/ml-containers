@@ -1,21 +1,12 @@
 ---
 
-# Map CUDA *major* version -> dcgmi packages name
-dcgmi_cuda_packages_map:
-  "12":
-    - "datacenter-gpu-manager-4-cuda12=1:4.5.2-1"
-    - "datacenter-gpu-manager-4-core=1:4.5.2-1"
-  "13":
-    - "datacenter-gpu-manager-4-cuda13=1:4.7.0-2"
-    - "datacenter-gpu-manager-4-core=1:4.7.0-2"
+dcgmi_version_map:
+  noble:
+    "12": "1:4.5.2-1"
+    "13": "1:4.7.0-2"
+  resolute:
+    "13": "1:4.8.0-2"
 
-dcgmi_pin_content:
-  "12": |
-    Package: datacenter-gpu-manager-4-* dcgmi libdcgm nv-hostengine
-    Pin: version 1:4.5.2-1
-    Pin-Priority: 1001
-
-  "13": |
-    Package: datacenter-gpu-manager-4-* dcgmi libdcgm nv-hostengine
-    Pin: version 1:4.7.0-2
-    Pin-Priority: 1001
+dcgmi_cuda_package_map:
+  "12": datacenter-gpu-manager-4-cuda12
+  "13": datacenter-gpu-manager-4-cuda13

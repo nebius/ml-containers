@@ -1,26 +1,38 @@
 ---
 
-- name: Assert cuda_samples_cuda_version is empty - ({{ cuda_samples_cuda_version }})
+- name: Assert CUDA samples version is specified
   ansible.builtin.assert:
     that:
       - cuda_samples_cuda_version is defined
-      - cuda_samples_release_tag_map[cuda_samples_cuda_version] is defined
-      - cuda_samples_sha_map[cuda_samples_cuda_version] is defined
     fail_msg: >-
-      Unsupported or missing cuda_samples_cuda_version '{{ cuda_samples_cuda_version | default('') }}'.
-      Available: {{ cuda_samples_release_tag_map.keys() | list | join(', ') }}
+      Missing cuda_samples_cuda_version.
+  tags:
+    - cuda_samples
+
+- name: Assert CUDA samples archive is available for this build
+  vars:
+    _release: "{{ ansible_facts['distribution_release'] }}"
+    _arch: "{{ ansible_facts['architecture'] }}"
+  ansible.builtin.assert:
+    that:
+      - cuda_samples_cuda_version in cuda_samples_release_tag_map.get(_release, {})
+      - _arch in cuda_samples_sha_map.get(_release, {}).get(cuda_samples_cuda_version, {})
+    fail_msg: >-
+      No CUDA samples archive for {{ _release }}, CUDA {{ cuda_samples_cuda_version }},
+      architecture {{ _arch }}.
   tags:
     - cuda_samples
 
 - name: Build cuda-samples vars
   vars:
     _arch: "{{ ansible_facts['architecture'] }}"
-    _release_tag: "{{ cuda_samples_release_tag_map[cuda_samples_cuda_version] }}"
+    _release: "{{ ansible_facts['distribution_release'] }}"
+    _release_tag: "{{ cuda_samples_release_tag_map[_release][cuda_samples_cuda_version] }}"
   ansible.builtin.set_fact:
     cuda_samples_url: "{{ '%s/%s/cuda-samples-%s.tar.gz'
                           | format(deb_repo_download_url | regex_replace('/+$', ''), _release_tag, _arch) }}"
     cuda_samples_path: "/tmp/cuda-samples-{{ _arch }}.tar.gz"
-    cuda_samples_sha_hex: "{{ cuda_samples_sha_map[cuda_samples_cuda_version][_arch]
+    cuda_samples_sha_hex: "{{ cuda_samples_sha_map[_release][cuda_samples_cuda_version][_arch]
                               | regex_replace('^sha256:', '') }}"
   tags:
     - cuda_samples
