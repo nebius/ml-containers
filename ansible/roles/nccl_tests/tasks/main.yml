@@ -6,7 +6,24 @@
       - nccl_tests_cuda_version is defined
       - nccl_tests_version is defined
     fail_msg: >-
-      Missing nccl_tests - {{ nccl_tests_version }} or cuda {{ nccl_tests_cuda_version }} version
+      Missing nccl_tests {{ nccl_tests_version | default('undefined') }}
+      or CUDA {{ nccl_tests_cuda_version | default('undefined') }} version
+  tags:
+    - nccl_tests
+
+- name: Assert nccl-tests archive is available for this build
+  vars:
+    _release: "{{ ansible_facts['distribution_release'] }}"
+    _arch: "{{ ansible_facts['architecture'] }}"
+  ansible.builtin.assert:
+    that:
+      - _release in nccl_tests_sha_map
+      - nccl_tests_cuda_version in nccl_tests_sha_map.get(_release, {})
+      - nccl_tests_version in nccl_tests_sha_map.get(_release, {}).get(nccl_tests_cuda_version, {})
+      - _arch in nccl_tests_sha_map.get(_release, {}).get(nccl_tests_cuda_version, {}).get(nccl_tests_version, {})
+    fail_msg: >-
+      No nccl-tests archive checksum for {{ _release }}, CUDA {{ nccl_tests_cuda_version }},
+      nccl-tests {{ nccl_tests_version }}, architecture {{ _arch }}.
   tags:
     - nccl_tests
 
@@ -23,7 +40,7 @@
     nccl_tests_path: "/tmp/nccl-tests-perf-{{ _arch }}.tar.gz"
     nccl_tests_sha_hex: >-
       {{
-        nccl_tests_sha_map[nccl_tests_cuda_version][nccl_tests_version][_arch]
+        nccl_tests_sha_map[ansible_facts['distribution_release']][nccl_tests_cuda_version][nccl_tests_version][_arch]
         | regex_replace('^sha256:', '')
       }}
   tags:

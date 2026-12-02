@@ -1,20 +1,32 @@
 ---
 
-- name: Assert nccl_inspector_cuda_version is supported
+- name: Assert NCCL Inspector CUDA version is specified
   ansible.builtin.assert:
     that:
       - nccl_inspector_cuda_version is defined
-      - nccl_inspector_package_map[nccl_inspector_cuda_version] is defined
     fail_msg: >-
-      Unsupported or missing nccl_inspector_cuda_version '{{ nccl_inspector_cuda_version | default('') }}'.
-      Available: {{ nccl_inspector_package_map.keys() | list | join(', ') }}
+      Missing nccl_inspector_cuda_version.
+  tags:
+    - nccl_inspector
+
+- name: Assert NCCL Inspector package is available for this build
+  vars:
+    _release: "{{ ansible_facts['distribution_release'] }}"
+  ansible.builtin.assert:
+    that:
+      - nccl_inspector_cuda_version in nccl_inspector_package_map.get(_release, {})
+    fail_msg: >-
+      No NCCL Inspector package configured for Ubuntu {{ _release }}
+      and CUDA {{ nccl_inspector_cuda_version }}.
   tags:
     - nccl_inspector
 
 - name: Set NCCL Inspector package facts
+  vars:
+    _package: "{{ nccl_inspector_package_map[ansible_facts['distribution_release']][nccl_inspector_cuda_version] }}"
   ansible.builtin.set_fact:
-    nccl_inspector_package_version: "{{ nccl_inspector_package_map[nccl_inspector_cuda_version].package_version }}"
-    nccl_inspector_required_nccl_version: "{{ nccl_inspector_package_map[nccl_inspector_cuda_version].nccl_version }}"
+    nccl_inspector_package_version: "{{ _package.package_version }}"
+    nccl_inspector_required_nccl_version: "{{ _package.nccl_version }}"
   tags:
     - nccl_inspector
 

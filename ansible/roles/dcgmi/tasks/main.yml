@@ -34,28 +34,32 @@
   tags:
     - dcgmi
 
-- name: Determine dcgmi packages from map
-  ansible.builtin.set_fact:
-    dcgmi_packages: "{{ dcgmi_cuda_packages_map.get(dcgmi_cuda_major_version, '') }}"
-  tags:
-    - dcgmi
-
-- name: Fail if CUDA major version is not supported by dcgmi maps
+- name: Fail if Ubuntu release or CUDA major version is not supported by dcgmi maps
   ansible.builtin.assert:
     that:
-      - dcgmi_packages | length > 0
-      - dcgmi_pin_content[dcgmi_cuda_major_version] is defined
+      - ansible_facts['distribution_release'] in dcgmi_version_map
+      - dcgmi_cuda_major_version in dcgmi_version_map.get(ansible_facts['distribution_release'], {})
+      - dcgmi_cuda_major_version in dcgmi_cuda_package_map
     fail_msg: >-
-      Detected CUDA major version '{{ dcgmi_cuda_major_version | default('UNKNOWN') }}',
-      but dcgmi_cuda_packages_map or dcgmi_pin_content has no entry for it.
-      Please add one in roles/dcgmi/defaults/main.yml.
+      DCGM is not configured for Ubuntu {{ ansible_facts['distribution_release'] }}
+      and CUDA {{ dcgmi_cuda_major_version | default('UNKNOWN') }}.
+      Add this combination in roles/dcgmi/defaults/main.yml.
   tags:
     - dcgmi
 
-- name: Pin DCGM components for CUDA {{ dcgmi_cuda_major_version }}
+- name: Select dcgmi package version
+  ansible.builtin.set_fact:
+    dcgmi_package_version: "{{ dcgmi_version_map[ansible_facts['distribution_release']][dcgmi_cuda_major_version] }}"
+  tags:
+    - dcgmi
+
+- name: Pin DCGM components for the selected Ubuntu and CUDA versions
   ansible.builtin.copy:
     dest: /etc/apt/preferences.d/dcgmi-pins
-    content: "{{ dcgmi_pin_content[dcgmi_cuda_major_version] }}"
+    content: |
+      Package: datacenter-gpu-manager-4-* dcgmi libdcgm nv-hostengine
+      Pin: version {{ dcgmi_package_version }}
+      Pin-Priority: 1001
     owner: root
     group: root
     mode: "0644"
@@ -64,7 +68,9 @@
 
 - name: Ensure dcgmi packages is installed for detected CUDA {{ dcgmi_cuda_major_version }}
   ansible.builtin.apt:
-    name: "{{ dcgmi_packages }}"
+    name:
+      - "{{ dcgmi_cuda_package_map[dcgmi_cuda_major_version] }}={{ dcgmi_package_version }}"
+      - "datacenter-gpu-manager-4-core={{ dcgmi_package_version }}"
     state: present
     update_cache: true
   tags:

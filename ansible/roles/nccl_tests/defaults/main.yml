@@ -1,16 +1,21 @@
 ---
 
 nccl_tests_sha_map:
-  # cuda: nccl_tests: architecture
-  "12.9.0":
-    "2.17.9":
-      "x86_64": "sha256:df0a43032bcd3920de71316f3baa8c7a4f87b4dfd44cb782b2487bdaa6a189ea"
-      "aarch64": "sha256:b6ee46395b8017c0a9ff5829cca5a7bd9e1a9473a36a141dfd3e3847d94b55e9"
-  "13.0.2":
-    "2.17.9":
-      "x86_64": "sha256:58732b440bfa828f5085e7c5b573fe8043c7415398b400c21c68c5f51b1215e5"
-      "aarch64": "sha256:81830cbd5510848ec3ad686ea10382a46b5ba87c71c5946645803f9fe59ec6db"
-  "13.0.3":
-    "2.20.0":
-      "x86_64": "sha256:c63ff16b2df4543ebb4aa98692c51c7b1d469582e5a1d57d0807d4543e742a08"
-      "aarch64": "sha256:88fde55793f1cbfd0fc30073f6be278788669cdc04b8d10b6c2fb3774f2d4105"
+  noble:
+    "12.9.0":
+      "2.17.9":
+        "x86_64": "sha256:df0a43032bcd3920de71316f3baa8c7a4f87b4dfd44cb782b2487bdaa6a189ea"
+        "aarch64": "sha256:b6ee46395b8017c0a9ff5829cca5a7bd9e1a9473a36a141dfd3e3847d94b55e9"
+    "13.0.2":
+      "2.17.9":
+        "x86_64": "sha256:58732b440bfa828f5085e7c5b573fe8043c7415398b400c21c68c5f51b1215e5"
+        "aarch64": "sha256:81830cbd5510848ec3ad686ea10382a46b5ba87c71c5946645803f9fe59ec6db"
+    "13.0.3":
+      "2.20.0":
+        "x86_64": "sha256:49703db8ad43e36f31b2c278bc2f09f265ae64d591f88626ed924cbdb8f76062"
+        "aarch64": "sha256:49b8b912ea6554a5e323cebe77328f858d0242b6792768c8971f4c17599405d5"
+  resolute:
+    "13.5.0":
+      "2.22.0":
+        "x86_64": "sha256:7ceac88be96fdf1e57310ee6876238a4b46bf89f2771587d081268b18ab2f230"
+        "aarch64": "sha256:beec9b1edd7b806aa1ea0096a311a503d395b9bb7c33a65956084c56908fd630"
