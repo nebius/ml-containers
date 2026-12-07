@@ -10,7 +10,7 @@ doca_ofed_perftest_version_map:
 
 doca_ofed_mft_version_map:
   noble: 4.35.0.159-1
-  resolute: 4.35.0.159-1
+  resolute: 4.38.0-134
 
 doca_ofed_openmpi_version_map:
   noble: 4.1.9a1
