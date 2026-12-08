@@ -222,6 +222,22 @@ cuda_pin_content:
     Pin: version 13.5.0-1
     Pin-Priority: 1001
 
+    Package: cuda-13-5 cuda-runtime-13-5 cuda-toolkit-13-5 cuda-compiler-13-5
+    Pin: version 13.5.0-1
+    Pin-Priority: 1001
+
+    Package: cuda-libraries-13-5 cuda-libraries-dev-13-5 cuda-tools-13-5
+    Pin: version 13.5.0-1
+    Pin-Priority: 1001
+
+    Package: cuda-command-line-tools-13-5 cuda-visual-tools-13-5
+    Pin: version 13.5.0-1
+    Pin-Priority: 1001
+
+    Package: cuda-nsight-compute-13-5 cuda-nsight-systems-13-5
+    Pin: version 13.5.0-1
+    Pin-Priority: 1001
+
     Package: libcublas-dev-13-5
     Pin: version 13.10.0.20-1
     Pin-Priority: 1001
