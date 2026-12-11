@@ -8,6 +8,7 @@ cuda_supported_releases:
   "12.9.0": [noble]
   "13.0.2": [noble]
   "13.0.3": [noble]
+  "13.4.3": [noble]
   "13.5.0": [resolute]
 
 cuda_packages:
@@ -35,6 +36,14 @@ cuda_packages:
     - "libcudnn9-headers-cuda-13=9.15.0.58-1"
     - "libnccl-dev=2.31.2-1+cuda13.0"
     - "libnccl2=2.31.2-1+cuda13.0"
+  "13.4.3":
+    - "cuda=13.4.3-1"
+    - "libcublas-dev-13-4=13.8.0.4-1"
+    - "libcudnn9-cuda-13=9.27.0.42-1"
+    - "libcudnn9-dev-cuda-13=9.27.0.42-1"
+    - "libcudnn9-headers-cuda-13=9.27.0.42-1"
+    - "libnccl-dev=2.32.3-1+cuda13.4"
+    - "libnccl2=2.32.3-1+cuda13.4"
   "13.5.0":
     - "cuda=13.5.0-1"
     - "libcublas-dev-13-5=13.10.0.20-1"
@@ -64,6 +73,14 @@ cuda_hold_packages:
   "13.0.3":
     - cuda
     - libcublas-dev-13-0
+    - libcudnn9-cuda-13
+    - libcudnn9-dev-cuda-13
+    - libcudnn9-headers-cuda-13
+    - libnccl-dev
+    - libnccl2
+  "13.4.3":
+    - cuda
+    - libcublas-dev-13-4
     - libcudnn9-cuda-13
     - libcudnn9-dev-cuda-13
     - libcudnn9-headers-cuda-13
@@ -203,6 +220,63 @@ cuda_pin_content:
 
     Package: libnccl2
     Pin: version 2.31.2-1+cuda13.0
+    Pin-Priority: 1001
+
+  "13.4.3": |
+    Package: cuda-drivers
+    Pin: version 99999999-fake
+    Pin-Priority: 1001
+
+    Package: nvidia-open
+    Pin: version 99999999-fake
+    Pin-Priority: 1001
+
+    Package: libnvidia-ml1-fake
+    Pin: version 9999.9999.9999
+    Pin-Priority: 1001
+
+    Package: cuda
+    Pin: version 13.4.3-1
+    Pin-Priority: 1001
+
+    Package: cuda-13-4 cuda-runtime-13-4 cuda-toolkit-13-4 cuda-compiler-13-4
+    Pin: version 13.4.3-1
+    Pin-Priority: 1001
+
+    Package: cuda-libraries-13-4 cuda-libraries-dev-13-4 cuda-tools-13-4
+    Pin: version 13.4.3-1
+    Pin-Priority: 1001
+
+    Package: cuda-command-line-tools-13-4 cuda-visual-tools-13-4
+    Pin: version 13.4.3-1
+    Pin-Priority: 1001
+
+    Package: cuda-nsight-compute-13-4 cuda-nsight-systems-13-4
+    Pin: version 13.4.3-1
+    Pin-Priority: 1001
+
+    Package: libcublas-dev-13-4
+    Pin: version 13.8.0.4-1
+    Pin-Priority: 1001
+
+    Package: libcudnn9-cuda-13
+    Pin: version 9.27.0.42-1
+    Pin-Priority: 1001
+
+    Package: libcudnn9-dev-cuda-13
+    Pin: version 9.27.0.42-1
+    Pin-Priority: 1001
+
+    Package: libcudnn9-headers-cuda-13
+    Pin: version 9.27.0.42-1
+    Pin-Priority: 1001
+
+    Package: libnccl-dev
+    Pin: version 2.32.3-1+cuda13.4
+    Pin-Priority: 1001
+
+    Package: libnccl2
+    Pin: version 2.32.3-1+cuda13.4
     Pin-Priority: 1001
 
   "13.5.0": |
