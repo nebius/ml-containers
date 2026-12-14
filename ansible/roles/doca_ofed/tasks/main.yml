@@ -12,11 +12,20 @@
 - name: Assert Ubuntu release is supported for doca-ofed
   ansible.builtin.assert:
     that:
-      - ansible_facts['distribution_release'] in doca_ofed_version_map
-      - ansible_facts['distribution_release'] in doca_ofed_perftest_version_map
-      - ansible_facts['distribution_release'] in doca_ofed_mft_version_map
-      - ansible_facts['distribution_release'] in doca_ofed_openmpi_version_map
+      - ansible_facts['distribution_release'] in doca_ofed_default_cuda_version_map
     fail_msg: "Unsupported Ubuntu release: {{ ansible_facts['distribution_release'] }}"
+  tags:
+    - doca_ofed
+    - openmpi
+
+- name: Assert CUDA version is supported for doca-ofed
+  ansible.builtin.assert:
+    that:
+      - doca_ofed_cuda_version in doca_ofed_version_by_cuda_version
+      - ansible_facts['distribution_release'] in doca_ofed_supported_releases.get(doca_ofed_cuda_version, [])
+    fail_msg: >-
+      CUDA {{ doca_ofed_cuda_version }} is not supported on
+      Ubuntu {{ ansible_facts['distribution_release'] }} by the doca_ofed role.
   tags:
     - doca_ofed
     - openmpi

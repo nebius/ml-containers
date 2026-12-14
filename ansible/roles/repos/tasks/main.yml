@@ -108,17 +108,30 @@
     - nvidia_container_toolkit_repo
     - repos
 
-- name: Add doca-ofed repo Nebius mirror
+- name: Assert DOCA repository supports the CUDA and Ubuntu versions
+  ansible.builtin.assert:
+    that:
+      - repos_mellanox_cuda_version in repos_mellanox_doca_version_by_cuda_version
+      - ansible_facts['distribution_release'] in repos_mellanox_supported_releases.get(repos_mellanox_cuda_version, [])
+    fail_msg: >-
+      No DOCA repository configured for CUDA {{ repos_mellanox_cuda_version }} on
+      Ubuntu {{ ansible_facts['distribution_release'] }}.
+  when: ansible_facts['distribution_release'] in repos_mellanox_default_cuda_version_map
+  tags:
+    - openmpi_repo
+    - repos
+
+- name: Configure DOCA OFED APT repository
   vars:
     _mellanox_arch: "{{ repos_mellanox_arch_map[ansible_facts['architecture']] }}"
   ansible.builtin.deb822_repository:
     name: "{{ repos_mellanox_repo_name }}"
     types: deb
-    uris: "{{ repos_mellanox_repo_uri_map[ansible_facts['distribution_release']][_mellanox_arch] }}"
+    uris: "{{ repos_mellanox_repo_uri_map[repos_mellanox_doca_version][_mellanox_arch] }}"
     suites: "{{ repos_mellanox_repo_suites }}"
     architectures: "{{ repos_mellanox_deb_arch_map[ansible_facts['architecture']] }}"
-    signed_by: "{{ repos_mellanox_repo_signed_by }}"
-  when: ansible_facts['distribution_release'] in repos_mellanox_repo_uri_map
+    signed_by: "{{ repos_mellanox_repo_signed_by_map[repos_mellanox_doca_version][_mellanox_arch] }}"
+  when: ansible_facts['distribution_release'] in repos_mellanox_default_cuda_version_map
   tags:
     - openmpi_repo
     - repos
