@@ -191,7 +191,8 @@ FROM cuda AS training
 COPY ansible/doca_ofed.yml /opt/ansible/doca_ofed.yml
 COPY ansible/roles/doca_ofed /opt/ansible/roles/doca_ofed
 RUN cd /opt/ansible && \
-    ansible-playbook -i inventory/ -c local doca_ofed.yml
+    ansible-playbook -i inventory/ -c local doca_ofed.yml \
+    -e "doca_ofed_cuda_version=${CUDA_VERSION}"
 
 #######################################################################################################################
 FROM cuda AS fryer
