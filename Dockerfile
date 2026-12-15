@@ -187,12 +187,6 @@ FROM cuda AS training
 # NCCL (without tests), rdma-core, ibverbs-utils, numactl, OpenMPI & UCX, Python
 ######
 
-# Select the DOCA repository for this CUDA version before installing its packages.
-RUN cd /opt/ansible && \
-    ansible-playbook -i inventory/ -c local repos.yml \
-    --tags openmpi_repo \
-    -e "repos_mellanox_cuda_version=${CUDA_VERSION}"
-
 # Install doca-ofed userspace (OpenMPI, UCX, and related configs)
 COPY ansible/doca_ofed.yml /opt/ansible/doca_ofed.yml
 COPY ansible/roles/doca_ofed /opt/ansible/roles/doca_ofed

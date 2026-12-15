@@ -30,6 +30,20 @@
     - doca_ofed
     - openmpi
 
+- name: Configure DOCA OFED APT repository
+  vars:
+    _doca_ofed_repo_arch: "{{ doca_ofed_repo_arch_map[ansible_facts['architecture']] }}"
+  ansible.builtin.deb822_repository:
+    name: "{{ doca_ofed_repo_name }}"
+    types: deb
+    uris: "{{ doca_ofed_repo_uri_map[doca_ofed_repo_version][_doca_ofed_repo_arch] }}"
+    suites: "{{ doca_ofed_repo_suites }}"
+    architectures: "{{ doca_ofed_repo_deb_arch_map[ansible_facts['architecture']] }}"
+    signed_by: "{{ doca_ofed_repo_signed_by }}"
+  tags:
+    - doca_ofed
+    - openmpi
+
 - name: Ensure MFT is installed before DOCA
   ansible.builtin.apt:
     name: "mft={{ doca_ofed_mft_version }}"

@@ -2,7 +2,7 @@
 
 # The standalone Slurm image does not set CUDA_VERSION; keep its existing DOCA selection.
 doca_ofed_default_cuda_version_map:
-  noble: "13.0.3"
+  noble: "13.4.3"
   resolute: "13.5.0"
 
 doca_ofed_supported_releases:
@@ -38,6 +38,30 @@ doca_ofed_version: "{{ doca_ofed_version_by_cuda_version[doca_ofed_cuda_version]
 doca_ofed_perftest_version: "{{ doca_ofed_package_version_map[doca_ofed_version]['perftest'] }}"
 doca_ofed_mft_version: "{{ doca_ofed_package_version_map[doca_ofed_version]['mft'] }}"
 doca_ofed_openmpi_version_short: "{{ doca_ofed_package_version_map[doca_ofed_version]['openmpi'] }}"
+doca_ofed_repo_version: "{{ doca_ofed_version.split('-')[0] }}"
+doca_ofed_repo_name: mellanox_mlnx_ofed
+doca_ofed_repo_suites: /
+doca_ofed_repo_signed_by: https://mirror.eu.nebius.cloud/nvidia/doca/key.gpg
+
+doca_ofed_repo_arch_map:
+  x86_64: amd64
+  aarch64: arm64-sbsa
+
+doca_ofed_repo_deb_arch_map:
+  x86_64: amd64
+  aarch64: arm64
+
+# Keyed by DOCA version, then repository architecture.
+doca_ofed_repo_uri_map:
+  "3.3.0":
+    amd64: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/3.3.0/noble/amd64/20260218_061534/
+    arm64-sbsa: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/3.3.0/noble/arm64-sbsa/20260218_061536/
+  "3.5.0":
+    amd64: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/3.5.0/noble/amd64/20260820_203201/
+    arm64-sbsa: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/3.5.0/noble/arm64-sbsa/20260820_201635/
+  "3.6.0":
+    amd64: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/latest/resolute/amd64/20261103_202336
+    arm64-sbsa: https://mirror.eu.nebius.cloud/nvidia/doca/snapshots/latest/resolute/arm64-sbsa/20261103_201906
 
 doca_ofed_supported_architectures:
   - x86_64
