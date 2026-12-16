@@ -11,6 +11,9 @@ nccl_inspector_package_map:
     "13.0.3":
       package_version: "2.31.2-1+cuda13.0-1"
       nccl_version: "2.31.2-1+cuda13.0"
+    "13.4.3":
+      package_version: "2.32.3-1+cuda13.4-1"
+      nccl_version: "2.32.3-1+cuda13.4"
   resolute:
     "13.5.0":
       package_version: "2.32.6-1+cuda13.5-1"

@@ -5,6 +5,7 @@ cuda_samples_release_tag_map:
     "12.9.0": "cuda_samples_12.9.0_ubuntu24.04_20260908160421"
     "13.0.2": "cuda_samples_13.0.2_ubuntu24.04_20260803133750"
     "13.0.3": "cuda_samples_13.0.3_ubuntu24.04_20260908160421"
+    "13.4.3": "cuda_samples_13.4.3_ubuntu24.04"
   resolute:
     "13.5.0": "cuda_samples_13.5.0_ubuntu26.04"
 
@@ -20,6 +21,9 @@ cuda_samples_sha_map:
     "13.0.3":
       "x86_64": "sha256:fe98a1e65188179bb650beda82a4c7d34e4bd994cc0618c2969a99c3f7971036"
       "aarch64": "sha256:4bae07682488ee468b2fc609089508a33be4c3f3237c1f6ac1c98c07b63bfe20"
+    "13.4.3":
+      "x86_64": "sha256:588450a5045846e4bb1f1b2255dd48532de85f68ab490dccb34dfff30c501a0b"
+      "aarch64": "sha256:cc14984fd5b550399034fec7d66d74d252312444004d3b346abd125f55c652fd"
   resolute:
     "13.5.0":
       "x86_64": "sha256:1611dbc3df57e459d7a459711ea1fe42b3aaaedb71ca063f64319745c3f0989d"

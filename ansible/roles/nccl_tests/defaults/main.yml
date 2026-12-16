@@ -14,6 +14,10 @@ nccl_tests_sha_map:
       "2.20.0":
         "x86_64": "sha256:49703db8ad43e36f31b2c278bc2f09f265ae64d591f88626ed924cbdb8f76062"
         "aarch64": "sha256:49b8b912ea6554a5e323cebe77328f858d0242b6792768c8971f4c17599405d5"
+    "13.4.3":
+      "2.22.0":
+        "x86_64": "sha256:1c4bedf898ebe7236ef31f80ba52f28b3580ea7547391c17ab78fcb5aa67d48b"
+        "aarch64": "sha256:d93b0cbbce977221231c19416e672448a346e02f801979db39b7785b51b5216d"
   resolute:
     "13.5.0":
       "2.22.0":
