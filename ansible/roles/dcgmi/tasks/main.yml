@@ -1,55 +1,53 @@
 ---
 
-- name: Detect CUDA toolkit version with nvcc
-  ansible.builtin.shell: "/usr/local/cuda/bin/nvcc -V"
-  args:
-    executable: /bin/bash
-  register: dcgmi_nvcc_version
+- name: Query installed CUDA package version
+  ansible.builtin.command: "dpkg-query -W -f=${Version} cuda"
+  register: dcgmi_cuda_package_query
   changed_when: false
   failed_when: false
   check_mode: false
   tags:
     - dcgmi
 
-- name: Ensure nvcc command succeeded
+- name: Ensure CUDA package is installed
   ansible.builtin.assert:
     that:
-      - dcgmi_nvcc_version.rc == 0
+      - dcgmi_cuda_package_query.rc == 0
     fail_msg: >-
-      Failed to run 'nvcc -V' to detect CUDA version. Please ensure the CUDA
-      toolkit is installed and 'nvcc' is in PATH.
+      Failed to query the installed CUDA package version. Install the cuda
+      meta-package before running the dcgmi role.
   tags:
     - dcgmi
 
-- name: Extract CUDA major version from nvcc output
+- name: Extract CUDA version from installed package
   ansible.builtin.set_fact:
-    dcgmi_cuda_major_version: >-
-      {{ (dcgmi_nvcc_version.stdout | regex_findall('release ([0-9]+)'))[0] | string }}
+    dcgmi_cuda_version: "{{ dcgmi_cuda_package_query.stdout | regex_replace('-.*$', '') }}"
+    dcgmi_cuda_major_version: "{{ dcgmi_cuda_package_query.stdout.split('.')[0] }}"
   tags:
     - dcgmi
 
-- name: Debug detected CUDA major version
+- name: Debug detected CUDA version
   ansible.builtin.debug:
-    var: dcgmi_cuda_major_version
+    var: dcgmi_cuda_version
   tags:
     - dcgmi
 
-- name: Fail if Ubuntu release or CUDA major version is not supported by dcgmi maps
+- name: Assert DCGM supports Ubuntu and CUDA versions
   ansible.builtin.assert:
     that:
       - ansible_facts['distribution_release'] in dcgmi_version_map
-      - dcgmi_cuda_major_version in dcgmi_version_map.get(ansible_facts['distribution_release'], {})
+      - dcgmi_cuda_version in dcgmi_version_map.get(ansible_facts['distribution_release'], {})
       - dcgmi_cuda_major_version in dcgmi_cuda_package_map
     fail_msg: >-
       DCGM is not configured for Ubuntu {{ ansible_facts['distribution_release'] }}
-      and CUDA {{ dcgmi_cuda_major_version | default('UNKNOWN') }}.
+      and CUDA {{ dcgmi_cuda_version | default('UNKNOWN') }}.
       Add this combination in roles/dcgmi/defaults/main.yml.
   tags:
     - dcgmi
 
 - name: Select dcgmi package version
   ansible.builtin.set_fact:
-    dcgmi_package_version: "{{ dcgmi_version_map[ansible_facts['distribution_release']][dcgmi_cuda_major_version] }}"
+    dcgmi_package_version: "{{ dcgmi_version_map[ansible_facts['distribution_release']][dcgmi_cuda_version] }}"
   tags:
     - dcgmi
 
@@ -66,7 +64,7 @@
   tags:
     - dcgmi
 
-- name: Ensure dcgmi packages is installed for detected CUDA {{ dcgmi_cuda_major_version }}
+- name: Ensure DCGM packages are installed for CUDA {{ dcgmi_cuda_version }}
   ansible.builtin.apt:
     name:
       - "{{ dcgmi_cuda_package_map[dcgmi_cuda_major_version] }}={{ dcgmi_package_version }}"
