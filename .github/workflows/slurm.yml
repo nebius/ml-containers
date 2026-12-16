@@ -32,8 +32,8 @@ jobs:
               --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:noble@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
         slurm:
           - image_version: "25.11.8"
-          - image_version: "26.05.6-nebius-1"
-            apt_version: "26.05.6-nebius-1"
+          - image_version: "26.05.6-nebius-1-build2"
+            apt_version: "26.05.6-nebius-1+build2"
         arch: ["amd64", "arm64"]
         include:
           - arch: amd64
@@ -49,8 +49,8 @@ jobs:
                 --build-arg UBUNTU_RELEASE=resolute
                 --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
             slurm:
-              image_version: "26.05.6-nebius-1"
-              apt_version: "26.05.6-nebius-1"
+              image_version: "26.05.6-nebius-1-build2"
+              apt_version: "26.05.6-nebius-1+build2"
             arch: amd64
             platform: linux/amd64
           - ubuntu:
@@ -62,8 +62,8 @@ jobs:
                 --build-arg UBUNTU_RELEASE=resolute
                 --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:resolute@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
             slurm:
-              image_version: "26.05.6-nebius-1"
-              apt_version: "26.05.6-nebius-1"
+              image_version: "26.05.6-nebius-1-build2"
+              apt_version: "26.05.6-nebius-1+build2"
             arch: arm64
             platform: linux/arm64
 
@@ -110,7 +110,7 @@ jobs:
           docker buildx build \
             --platform "${{ matrix.platform }}" \
             ${{ matrix.ubuntu.build_args }} \
-            --build-arg SLURM_VERSION="${{ matrix.slurm.image_version }}" \
+            --build-arg SLURM_VERSION="${{ matrix.slurm.apt_version || matrix.slurm.image_version }}" \
             --build-arg SLURM_APT_VERSION="${{ matrix.slurm.apt_version }}" \
             -t "${ARCH_TAG}" \
             --target slurm \
@@ -128,12 +128,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slurm_version: ["25.11.8", "26.05.6-nebius-1"]
+        slurm_version: ["25.11.8", "26.05.6-nebius-1-build2"]
         ubuntu:
           - release: noble
             tag_suffix: -ubuntu24.04
         include:
-          - slurm_version: "26.05.6-nebius-1"
+          - slurm_version: "26.05.6-nebius-1-build2"
             ubuntu:
               release: resolute
               tag_suffix: -ubuntu26.04
