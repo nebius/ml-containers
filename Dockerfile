@@ -127,7 +127,8 @@ ARG SLURM_APT_VERSION=""
 COPY ansible/doca_ofed.yml /opt/ansible/doca_ofed.yml
 COPY ansible/roles/doca_ofed /opt/ansible/roles/doca_ofed
 RUN cd /opt/ansible && \
-    ansible-playbook -i inventory/ -c local doca_ofed.yml
+    ansible-playbook -i inventory/ -c local doca_ofed.yml \
+    -e "doca_ofed_slurm_version=${SLURM_VERSION}"
 
 # Install slurm client and divert files
 COPY ansible/slurm.yml /opt/ansible/slurm.yml
@@ -188,11 +189,16 @@ FROM cuda AS training
 ######
 
 # Install doca-ofed userspace (OpenMPI, UCX, and related configs)
+ARG DOCA_OFED_SLURM_VERSION=""
 COPY ansible/doca_ofed.yml /opt/ansible/doca_ofed.yml
 COPY ansible/roles/doca_ofed /opt/ansible/roles/doca_ofed
 RUN cd /opt/ansible && \
-    ansible-playbook -i inventory/ -c local doca_ofed.yml \
-    -e "doca_ofed_cuda_version=${CUDA_VERSION}"
+    if [ -n "${DOCA_OFED_SLURM_VERSION}" ]; then \
+      doca_selector="doca_ofed_slurm_version=${DOCA_OFED_SLURM_VERSION}"; \
+    else \
+      doca_selector="doca_ofed_cuda_version=${CUDA_VERSION}"; \
+    fi && \
+    ansible-playbook -i inventory/ -c local doca_ofed.yml -e "${doca_selector}"
 
 #######################################################################################################################
 FROM cuda AS fryer

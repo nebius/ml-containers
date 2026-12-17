@@ -22,10 +22,32 @@
   ansible.builtin.assert:
     that:
       - doca_ofed_cuda_version in doca_ofed_version_by_cuda_version
-      - ansible_facts['distribution_release'] in doca_ofed_supported_releases.get(doca_ofed_cuda_version, [])
     fail_msg: >-
-      CUDA {{ doca_ofed_cuda_version }} is not supported on
-      Ubuntu {{ ansible_facts['distribution_release'] }} by the doca_ofed role.
+      CUDA {{ doca_ofed_cuda_version }} is not configured in the doca_ofed role.
+  when: doca_ofed_slurm_version is not defined
+  tags:
+    - doca_ofed
+    - openmpi
+
+- name: Assert Slurm version is supported for doca-ofed
+  ansible.builtin.assert:
+    that:
+      - doca_ofed_slurm_version | replace('+', '-') in doca_ofed_version_by_slurm_version.get(ansible_facts['distribution_release'], {})
+    fail_msg: >-
+      Slurm {{ doca_ofed_slurm_version }} is not configured for
+      Ubuntu {{ ansible_facts['distribution_release'] }} in the doca_ofed role.
+  when: doca_ofed_slurm_version is defined
+  tags:
+    - doca_ofed
+    - openmpi
+
+- name: Assert selected DOCA version supports the Ubuntu release
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution_release'] in doca_ofed_supported_releases_by_version.get(doca_ofed_version, [])
+    fail_msg: >-
+      DOCA {{ doca_ofed_version }} is not configured for
+      Ubuntu {{ ansible_facts['distribution_release'] }}.
   tags:
     - doca_ofed
     - openmpi
