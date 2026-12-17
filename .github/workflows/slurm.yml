@@ -14,7 +14,7 @@ jobs:
         run: echo "daytime=$(date -u +%Y%m%d%H%M%S)" >> "$GITHUB_OUTPUT"
 
   build_single_arch:
-    name: Build slurm=${{ matrix.slurm.image_version }} ${{ matrix.ubuntu.release }} arch=${{ matrix.arch }}
+    name: Build slurm=${{ matrix.slurm.image_version }} doca=${{ matrix.slurm.doca_version }} ${{ matrix.ubuntu.release }} arch=${{ matrix.arch }}
     needs: prepare
     runs-on: ${{ matrix.arch == 'amd64' && matrix.ubuntu.runner_amd64 || matrix.ubuntu.runner_arm64 }}
 
@@ -32,8 +32,13 @@ jobs:
               --build-arg BASE_IMAGE=cr.nebius.cloud/soperator-proxy-docker-io/library/ubuntu:noble@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
         slurm:
           - image_version: "25.11.8"
+            doca_version: "3.3"
+          - image_version: "26.05.6-nebius-1"
+            apt_version: "26.05.6-nebius-1"
+            doca_version: "3.3"
           - image_version: "26.05.6-nebius-1-build2"
             apt_version: "26.05.6-nebius-1+build2"
+            doca_version: "3.5"
         arch: ["amd64", "arm64"]
         include:
           - arch: amd64
@@ -51,6 +56,7 @@ jobs:
             slurm:
               image_version: "26.05.6-nebius-1-build2"
               apt_version: "26.05.6-nebius-1+build2"
+              doca_version: "3.6"
             arch: amd64
             platform: linux/amd64
           - ubuntu:
@@ -64,6 +70,7 @@ jobs:
             slurm:
               image_version: "26.05.6-nebius-1-build2"
               apt_version: "26.05.6-nebius-1+build2"
+              doca_version: "3.6"
             arch: arm64
             platform: linux/arm64
 
@@ -101,9 +108,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          IMAGE="${IMAGE_BASE}:${{ matrix.slurm.image_version }}${{ matrix.ubuntu.tag_suffix }}-${DAYTIME}"
+          IMAGE="${IMAGE_BASE}:${{ matrix.slurm.image_version }}-doca${{ matrix.slurm.doca_version }}${{ matrix.ubuntu.tag_suffix }}-${DAYTIME}"
           ARCH_TAG="${IMAGE}-${{ matrix.arch }}"
-          CACHE_REF="${IMAGE_BASE}:${{ matrix.slurm.image_version }}${{ matrix.ubuntu.tag_suffix }}-${{ matrix.arch }}"
+          CACHE_REF="${IMAGE_BASE}:${{ matrix.slurm.image_version }}-doca${{ matrix.slurm.doca_version }}${{ matrix.ubuntu.tag_suffix }}-${{ matrix.arch }}"
 
           echo "Pushing: ${ARCH_TAG} (${{matrix.platform}}) with cache ${CACHE_REF}"
 
@@ -121,19 +128,27 @@ jobs:
             .
 
   create_manifest:
-    name: Create manifest slurm=${{ matrix.slurm_version }} ${{ matrix.ubuntu.release }}
+    name: Create manifest slurm=${{ matrix.slurm.image_version }} doca=${{ matrix.slurm.doca_version }} ${{ matrix.ubuntu.release }}
     needs: [prepare, build_single_arch]
     runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
       matrix:
-        slurm_version: ["25.11.8", "26.05.6-nebius-1-build2"]
+        slurm:
+          - image_version: "25.11.8"
+            doca_version: "3.3"
+          - image_version: "26.05.6-nebius-1"
+            doca_version: "3.3"
+          - image_version: "26.05.6-nebius-1-build2"
+            doca_version: "3.5"
         ubuntu:
           - release: noble
             tag_suffix: -ubuntu24.04
         include:
-          - slurm_version: "26.05.6-nebius-1-build2"
+          - slurm:
+              image_version: "26.05.6-nebius-1-build2"
+              doca_version: "3.6"
             ubuntu:
               release: resolute
               tag_suffix: -ubuntu26.04
@@ -170,7 +185,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          IMAGE="${IMAGE_BASE}:${{ matrix.slurm_version }}${{ matrix.ubuntu.tag_suffix }}-${DAYTIME}"
+          IMAGE="${IMAGE_BASE}:${{ matrix.slurm.image_version }}-doca${{ matrix.slurm.doca_version }}${{ matrix.ubuntu.tag_suffix }}-${DAYTIME}"
           AMD="${IMAGE}-amd64"
           ARM="${IMAGE}-arm64"
 
