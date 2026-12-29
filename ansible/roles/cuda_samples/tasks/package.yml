@@ -1,0 +1,29 @@
+---
+
+- name: Set CUDA samples package version
+  ansible.builtin.set_fact:
+    cuda_samples_package_version: "{{ cuda_samples_package_map[ansible_facts['distribution_release']][cuda_samples_cuda_version] }}"
+
+- name: Pin CUDA samples package
+  ansible.builtin.copy:
+    dest: "{{ cuda_samples_pin_path }}"
+    content: |
+      Package: cuda-samples
+      Pin: version {{ cuda_samples_package_version }}
+      Pin-Priority: 1001
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install CUDA samples package
+  ansible.builtin.apt:
+    name: "cuda-samples={{ cuda_samples_package_version }}"
+    state: present
+    update_cache: true
+    allow_change_held_packages: true
+    allow_downgrade: true
+
+- name: Hold CUDA samples package
+  ansible.builtin.dpkg_selections:
+    name: cuda-samples
+    selection: hold
