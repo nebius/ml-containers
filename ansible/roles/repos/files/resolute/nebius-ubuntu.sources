@@ -5,9 +5,9 @@ Suites: resolute
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 
-# Snapshot at 2026-11-24 17:52
+# Snapshot at 2026-12-29 12:48
 Types: deb
-URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/resolute-backports/20261124_175235
+URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/resolute-backports/20261229_124830
 Suites: resolute-backports
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg

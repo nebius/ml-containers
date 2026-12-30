@@ -1,6 +1,6 @@
-# Snapshot at 2026-11-25 10:44
+# Snapshot at 2026-12-30 04:38
 Types: deb
-URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-updates/20261125_104457
+URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-updates/20261230_043806
 Suites: noble-updates
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
