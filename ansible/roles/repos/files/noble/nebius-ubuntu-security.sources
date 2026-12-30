@@ -1,6 +1,6 @@
-# Snapshot at 2026-11-25 09:00
+# Snapshot at 2026-12-30 03:33
 Types: deb
-URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-security/20261125_090007
+URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-security/20261230_033354
 Suites: noble-security
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg

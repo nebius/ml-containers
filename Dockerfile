@@ -17,7 +17,7 @@ ENV LANG=en_US.UTF-8
 
 ARG UBUNTU_RELEASE
 ARG PYTHON_VERSION=3.15
-ARG PYTHON_APT_VERSION=3.15.2-1+${UBUNTU_RELEASE}1
+ARG PYTHON_APT_VERSION=3.15.3-1+${UBUNTU_RELEASE}1
 
 # Bootstrap TLS only; other packages must come from the pinned Nebius snapshots.
 RUN apt-get update && \

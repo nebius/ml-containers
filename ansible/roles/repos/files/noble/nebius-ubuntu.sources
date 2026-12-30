@@ -5,9 +5,9 @@ Suites: noble
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 
-# Snapshot at 2026-09-27 19:52
+# Snapshot at 2026-12-29 12:51
 Types: deb
-URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-backports/20260927_195224
+URIs: https://mirror.eu.nebius.cloud/ubuntu/snapshots/noble-backports/20261229_125116
 Suites: noble-backports
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
